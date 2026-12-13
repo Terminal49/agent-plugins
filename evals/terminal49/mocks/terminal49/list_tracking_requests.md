@@ -1,10 +1,13 @@
 {
-  "tracking_requests": [
+  "items": [
     {
       "id": "44444444-4444-4444-8444-444444444444",
-      "number": "MSKU7654321",
-      "status": "pending"
+      "status": "pending",
+      "requestNumber": "MSKU7654321"
     }
   ],
-  "next_cursor": null
+  "meta": {
+    "total": 1
+  },
+  "links": {}
 }

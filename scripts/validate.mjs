@@ -303,6 +303,34 @@ for (const file of pluginFiles) {
   if (match) errors.push(`${path} mentions "${match[0]}"; the directory holds plugins that mention credentials`);
 }
 
+// Keep shipped tool references and the eval suite on the same MCP contract.
+const evalRoot = resolve(root, "evals/terminal49");
+const catalog = JSON.parse(await readFile(resolve(evalRoot, "mocks/terminal49/_tools.json"), "utf8"));
+const toolNames = new Set(catalog.tools.map((tool) => tool.name));
+function checkTool(file, tool) {
+  if (!toolNames.has(tool)) errors.push(`${relative(root, file)} references unknown MCP tool ${tool}`);
+}
+
+for (const file of [...pluginFiles, resolve(root, "GEMINI.md")]) {
+  if (extname(file) !== ".md") continue;
+  const text = await readFile(file, "utf8");
+  for (const [, name] of text.matchAll(/`((?:get|set|list|search|identify|track|update|create|summarize|rank)_[a-z_]+)`/g)) {
+    checkTool(file, name);
+  }
+}
+
+for (const file of await walk(evalRoot)) {
+  const path = relative(evalRoot, file).replaceAll("\\", "/");
+  if (path.startsWith("results/")) continue;
+  const mock = path.match(/(?:^|\/)mocks\/terminal49\/([^/]+)\.md$/);
+  if (mock) checkTool(file, mock[1]);
+  if (!path.endsWith("case.yaml") && !path.includes("/graders/")) continue;
+  const text = await readFile(file, "utf8");
+  for (const [, name] of text.matchAll(/mcp__plugin_terminal49_terminal49__([\w-]+)/g)) {
+    checkTool(file, name);
+  }
+}
+
 if (errors.length > 0) {
   console.error("Plugin validation failed:\n");
   for (const error of errors) console.error(`- ${error}`);

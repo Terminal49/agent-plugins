@@ -2,9 +2,12 @@
   "containers": [
     {
       "id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
-      "number": "HLCU3030303",
-      "status": "available"
+      "container_number": "HLCU3030303",
+      "status": "Available",
+      "shipping_line": "DEMO"
     }
   ],
-  "shipments": []
+  "shipments": [],
+  "tracking_requests": [],
+  "total_results": 1
 }

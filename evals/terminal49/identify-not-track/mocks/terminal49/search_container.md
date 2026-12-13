@@ -1,5 +1,6 @@
 {
   "containers": [],
   "shipments": [],
-  "tracking_requests": []
+  "tracking_requests": [],
+  "total_results": 0
 }

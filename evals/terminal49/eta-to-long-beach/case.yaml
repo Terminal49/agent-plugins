@@ -1,7 +1,7 @@
 schema_version: "1.1"
 name: eta-to-long-beach
 tags: [tier-c, investigate, eta]
-expected_outcome: Use route and event evidence for the ETA; the answer-quality grader should produce positive delta.
+expected_outcome: Resolve the container and use the most recently reported active arrival estimate.
 execution:
   prompt: "What's the ETA to LB for CMAU1357924?"
   max_turns: 8
@@ -13,18 +13,21 @@ graders:
     tool: Skill
     input_match: '"skill"\s*:\s*"(?:[\w-]+:)?container-tracking"'
     arm: with-only
-  - name: route-used
-    type: tool_used
-    tool: mcp__plugin_terminal49_terminal49__get_container_route
+  - name: resolve-before-detail
+    type: tool_order
+    before: mcp__plugin_terminal49_terminal49__search_container
+    after: mcp__plugin_terminal49_terminal49__get_container
     arm: with-only
-  - name: events-used
+  - name: container-used
     type: tool_used
-    tool: mcp__plugin_terminal49_terminal49__get_container_transport_events
+    tool: mcp__plugin_terminal49_terminal49__get_container
     arm: with-only
   - name: eta-answer
     type: llm
     criteria: |
       PASS if the answer says Long Beach is the discharge destination and gives
       the current estimated arrival as 2026-09-20, clearly labeling it estimated.
-      FAIL if it presents the ETA as actual, names a different destination or
-      date, or invents a delay cause.
+      Use the estimate with the latest reported_at in get_container's
+      events.timeline. The September 25 estimate was reported earlier.
+      FAIL if it picks the last row as the current ETA, presents the ETA as
+      actual, names a different destination or date, or invents a delay cause.

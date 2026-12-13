@@ -2,9 +2,12 @@
   "containers": [
     {
       "id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
-      "number": "CMAU2020202",
-      "status": "discharged"
+      "container_number": "CMAU2020202",
+      "status": "At Terminal",
+      "shipping_line": "DEMO"
     }
   ],
-  "shipments": []
+  "shipments": [],
+  "tracking_requests": [],
+  "total_results": 1
 }

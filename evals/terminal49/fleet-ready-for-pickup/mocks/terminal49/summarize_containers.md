@@ -2,10 +2,16 @@
   "group_by": "current_status",
   "groups": [
     {
-      "key": "available",
-      "count": 42
+      "key": "Available",
+      "count": 42,
+      "label": "Available"
     }
   ],
   "total": 42,
-  "truncated": false
+  "truncated": false,
+  "applied_filters": {
+    "current_status": [
+      "Available"
+    ]
+  }
 }

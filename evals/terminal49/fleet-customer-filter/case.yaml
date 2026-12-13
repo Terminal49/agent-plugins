@@ -29,7 +29,7 @@ graders:
     tool: mcp__plugin_terminal49_terminal49__list_containers
     min: 1
     arm: with-only
-    input_match: grounded
+    input_match: '"current_status"\s*:\s*"Available,\s*Not available,\s*At Terminal,\s*Awaiting Inland Transfer"'
   - name: customer-answer
     type: llm
     criteria: |

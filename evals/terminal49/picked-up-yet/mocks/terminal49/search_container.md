@@ -2,9 +2,12 @@
   "containers": [
     {
       "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
-      "number": "MEDU1010101",
-      "status": "picked_up"
+      "container_number": "MEDU1010101",
+      "status": "Picked up",
+      "shipping_line": "DEMO"
     }
   ],
-  "shipments": []
+  "shipments": [],
+  "tracking_requests": [],
+  "total_results": 1
 }

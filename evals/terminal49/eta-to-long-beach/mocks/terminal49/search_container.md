@@ -2,9 +2,12 @@
   "containers": [
     {
       "id": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
-      "number": "CMAU1357924",
-      "status": "in_transit"
+      "container_number": "CMAU1357924",
+      "status": "On Ship",
+      "shipping_line": "DEMO"
     }
   ],
-  "shipments": []
+  "shipments": [],
+  "tracking_requests": [],
+  "total_results": 1
 }
