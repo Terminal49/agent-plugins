@@ -27,6 +27,11 @@ This marketplace currently publishes one plugin:
 The plugin contains no API keys, scripts, or customer data. Every Terminal49
 call goes through the MCP client's OAuth flow.
 
+## Version 0.4.1
+
+The plugin now stores its single shared icon in the Claude manifest folder.
+The OpenAI ZIP keeps its existing layout.
+
 ## Version 0.4.0
 
 This release updates the shared skills for Terminal49 MCP 2.1.0. Container
@@ -116,13 +121,12 @@ account with trade intelligence enabled.
 │   ├── eval.mjs                      # Runs the evals against a staged copy of the plugin
 │   └── validate.mjs
 └── plugins/terminal49/
-    ├── .claude-plugin/plugin.json
+    ├── .claude-plugin/               # Claude manifest and shared directory icon
     ├── .codex-plugin/plugin.json
     ├── .cursor-plugin/plugin.json
     ├── .mcp.json                     # Claude and Codex MCP adapter
     ├── mcp.json                      # Cursor MCP adapter
     ├── README.md
-    ├── assets/                       # Shared directory icon
     └── skills/
         ├── container-tracking/
         │   ├── SKILL.md
