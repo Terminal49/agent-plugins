@@ -2,9 +2,12 @@
   "containers": [
     {
       "id": "ffffffff-ffff-4fff-8fff-ffffffffffff",
-      "number": "TEMU1122334",
-      "status": "in_transit"
+      "container_number": "TEMU1122334",
+      "status": "On Ship",
+      "shipping_line": "DEMO"
     }
   ],
-  "shipments": []
+  "shipments": [],
+  "tracking_requests": [],
+  "total_results": 1
 }

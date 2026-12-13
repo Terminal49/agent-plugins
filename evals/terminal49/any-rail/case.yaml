@@ -17,9 +17,9 @@ graders:
     type: tool_used
     tool: mcp__plugin_terminal49_terminal49__get_container_route
     arm: with-only
-  - name: events-used
+  - name: container-used
     type: tool_used
-    tool: mcp__plugin_terminal49_terminal49__get_container_transport_events
+    tool: mcp__plugin_terminal49_terminal49__get_container
     arm: with-only
   - name: rail-answer
     type: llm

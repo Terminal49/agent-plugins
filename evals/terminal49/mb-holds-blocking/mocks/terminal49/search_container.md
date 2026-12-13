@@ -2,9 +2,12 @@
   "containers": [
     {
       "id": "88888888-8888-4888-8888-888888888888",
-      "number": "TGBU1234567",
-      "status": "discharged"
+      "container_number": "TGBU1234567",
+      "status": "At Terminal",
+      "shipping_line": "DEMO"
     }
   ],
-  "shipments": []
+  "shipments": [],
+  "tracking_requests": [],
+  "total_results": 1
 }

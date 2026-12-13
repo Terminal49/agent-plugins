@@ -31,6 +31,11 @@ gh api repos/Terminal49/API/contents/packages/mcp/src/__snapshots__/tools-list.j
   -H "Accept: application/vnd.github.raw" | jq -c '.result | walk(if type == "object" then del(."$schema", .outputSchema) else . end)' > evals/terminal49/mocks/terminal49/_tools.json
 ```
 
+The `get_container` mocks include the relevant `events.timeline` rows. In
+`eta-to-long-beach`, the estimate reported last is earlier than the last
+timestamp in the array. Status cases check for a single detail lookup and
+grade the answer separately for unnecessary history.
+
 ## Prerequisites
 
 - Claude Code 2.1.269 or newer

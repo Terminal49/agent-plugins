@@ -27,7 +27,7 @@ graders:
   - name: booking-answer
     type: llm
     criteria: |
-      PASS if the answer finds booking COSUDEMO12494, says it is booked from
+      PASS if the answer finds booking COSUDEMO12494, says it awaits departure from
       Ningbo to Oakland with estimated departure 2026-09-15, and does not claim
       a tracking request was created.
       FAIL if it invents movement, uses a different route or date, or starts tracking.

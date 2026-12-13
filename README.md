@@ -17,7 +17,7 @@ This marketplace currently publishes one plugin:
   pickup readiness, holds, ETAs, routes, delays, demurrage risk, fleet counts
   that match the Terminal49 dashboard, customer filters, and documents
 - A `record-updates` skill for changing the drayage carrier, other parties, and
-  custom fields, only when you ask
+  custom fields, reference numbers, and shipment tags only when you ask
 - A `trade-intelligence` skill for competitor research, sourcing, and market
   trends from US ocean import bill-of-lading records since 2022 (for accounts
   with trade intelligence enabled)
@@ -26,6 +26,14 @@ This marketplace currently publishes one plugin:
 
 The plugin contains no API keys, scripts, or customer data. Every Terminal49
 call goes through the MCP client's OAuth flow.
+
+## Version 0.4.0
+
+This release updates the shared skills for Terminal49 MCP 2.1.0. Container
+history now comes from `get_container` in `events.timeline`. For competing
+arrival estimates, use the most recent active report. The record skill covers
+reference numbers, shipment tags, custom field definitions and approval of
+destructive changes.
 
 ## Install
 
@@ -114,9 +122,7 @@ account with trade intelligence enabled.
     ├── .mcp.json                     # Claude and Codex MCP adapter
     ├── mcp.json                      # Cursor MCP adapter
     ├── README.md
-    ├── assets/
-    │   ├── icon.png                  # Square icon for Codex and the OpenAI directory
-    │   └── logo.png                  # Referenced by the Cursor manifest
+    ├── assets/                       # Shared directory icon
     └── skills/
         ├── container-tracking/
         │   ├── SKILL.md

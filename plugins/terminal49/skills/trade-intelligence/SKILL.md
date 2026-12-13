@@ -6,9 +6,9 @@ description: Research US ocean imports with Terminal49 trade intelligence MCP to
 # Trade intelligence (Terminal49 MCP)
 
 Terminal49 trade intelligence covers US ocean imports from US Customs
-bill-of-lading records, from January 2022 to today, refreshed daily. Answer
-market questions from it with the Terminal49 MCP trade tools. These tools read
-market data, not the user's own shipments.
+bill-of-lading records, from January 2022. Check `get_trade_data_coverage`
+for the latest available month and refresh time. Use the trade tools for
+market questions and the tracking tools for the user’s own shipments.
 
 The person you're helping is usually in logistics, procurement, or sales at an
 importer, forwarder, or broker. They want to understand a competitor, a
@@ -74,9 +74,8 @@ breakdown question, and when a result looks wrong.
 Field names and data mechanics don't belong in the answer. Say "listed as the
 party to notify on the shipping documents, which is usually a forwarder or
 customs broker", not "notify party share". Say "the company imports under
-several US locations", not "state rows". Never describe tool limits ("the tool
-only returns the top five"); if a limit affects the answer, say what's missing
-in plain terms.
+several US locations", not "state rows". When results are truncated or
+access is limited, state what is missing and how that affects the answer.
 
 ## Common questions
 

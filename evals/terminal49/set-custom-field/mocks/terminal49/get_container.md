@@ -1,12 +1,14 @@
 {
   "id": "11111111-1111-4111-8111-111111111111",
-  "number": "TGBU1234567",
-  "status": "available",
+  "status": "Available",
   "custom_fields": [
     {
-      "api_slug": "po_number",
       "name": "PO Number",
-      "value": null
+      "value": null,
+      "slug": "po_number",
+      "display_value": null,
+      "data_type": "short_text"
     }
-  ]
+  ],
+  "container_number": "TGBU1234567"
 }

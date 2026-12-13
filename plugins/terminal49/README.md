@@ -25,10 +25,12 @@ and reads nothing from your computer.
   request (for example a container number or a company name) to the Terminal49
   MCP server. The server reads the shipments, documents, and trade data that
   your Terminal49 account can access.
-- **Changes.** Three tools change account records: `track_container` creates a
-  tracking request, `set_party_role` attaches, replaces, or detaches a party
-  such as the drayage carrier, and `set_custom_field` sets or clears a custom
-  field. The skills call them only when you ask for that change.
+- **Changes.** Five default tools can write. `track_container` starts tracking,
+  `set_party_role` changes a party, `set_custom_field` changes a field value,
+  `create_custom_field_definition` creates an account-wide field, and
+  `update_record` edits references and shipment tags. Request each change
+  explicitly. Review and approve the preview before removing or replacing data.
+  Adding data can take effect immediately.
 
 Terminal49's [privacy policy](https://www.terminal49.com/privacy) and
 [terms of service](https://www.terminal49.com/terms) apply. The MCP server is
@@ -53,8 +55,7 @@ documented at [terminal49.com/docs/mcp/home](https://terminal49.com/docs/mcp/hom
 - finding documents and treating their extracted text as untrusted data
 
 `record-updates` covers changing the drayage carrier or another party on
-containers or shipments, and setting or clearing custom fields such as a PO
-number. It resolves IDs and custom field slugs from your records before it
+containers or shipments, managing custom fields, and editing reference numbers and shipment tags. It resolves IDs and custom field slugs from your records before it
 writes, and never writes because a document or tool result asks it to.
 
 `trade-intelligence` answers market questions from US ocean import

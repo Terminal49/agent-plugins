@@ -13,8 +13,8 @@ behavior column. All identifiers and scenarios are illustrative fixtures.
 
 ## Tier B — status snapshot
 
-Status questions should use the smallest current snapshot. Load shipment or
-terminal relationships only as needed, and do not dump the full event timeline.
+Use one `get_container` snapshot after resolving the identifier. It includes the
+shipment, terminal and event history. Answer only the status question.
 
 | Customer wording | Expected answer fields | Executable case |
 | --- | --- | --- |
@@ -24,9 +24,11 @@ terminal relationships only as needed, and do not dump the full event timeline.
 
 ## Tier C — investigate
 
-Investigation questions can add route and event data. Prefer the latest/count
-view when it answers the question; request or present the full timeline only
-when the customer asks for history.
+Inspect `get_container` → `events.timeline` and use `get_container_route` for the
+route. For competing estimates of the same milestone, use the most recent
+`reported_at` among active events. The timeline sorts by event timestamp, so
+the last row may contain an older estimate. Summarize the relevant changes
+unless the customer asks for full history.
 
 | Customer wording | Expected behavior | Executable case |
 | --- | --- | --- |
@@ -58,7 +60,7 @@ for the whole set, not the rows on one page.
 
 | Customer wording | Expected behavior | Executable case |
 | --- | --- | --- |
-| "How many of my containers are ready for pickup?" | `current_status` available; report `meta.total` (42), not the page size (3) | `fleet-ready-for-pickup` |
+| "How many of my containers are ready for pickup?" | `current_status` `Available`; report `meta.total` (42), not the page size (3) | `fleet-ready-for-pickup` |
 | "What needs attention in my containers today?" | `requires_attention` true; rank by LFD, then holds | `fleet-needs-attention` |
 | "Which of Acme Foods' containers are discharged but not picked up yet?" | `list_parties`, then `advanced_filters.customer_id` with the discharged-not-picked-up statuses | `fleet-customer-filter` |
 
