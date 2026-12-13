@@ -122,9 +122,7 @@ account with trade intelligence enabled.
     ├── .mcp.json                     # Claude and Codex MCP adapter
     ├── mcp.json                      # Cursor MCP adapter
     ├── README.md
-    ├── assets/
-    │   ├── icon.png                  # Square icon for Codex and the OpenAI directory
-    │   └── logo.png                  # Referenced by the Cursor manifest
+    ├── assets/                       # Shared directory icon
     └── skills/
         ├── container-tracking/
         │   ├── SKILL.md

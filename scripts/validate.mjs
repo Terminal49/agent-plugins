@@ -154,8 +154,6 @@ if (JSON.stringify(cursorMcp) !== JSON.stringify(mcp)) {
   errors.push("Cursor and Claude/Codex MCP configurations must match");
 }
 
-if (cursorPlugin?.logo) await requireFile(`plugins/terminal49/${cursorPlugin.logo}`);
-
 for (const docPath of ["README.md", "CONTRIBUTING.md", "AGENTS.md", "plugins/terminal49/README.md", ...skillPaths]) {
   try {
     const text = await readFile(resolve(root, docPath), "utf8");
@@ -235,13 +233,10 @@ for (const skillPath of skillPaths) {
   }
 }
 
-// The Anthropic directory warns on every plugin.json field that Claude Code does not read,
-// listing fields included. Keep the Claude manifest to fields Claude Code loads, plus the
-// required privacyPolicyUrl. The README links the privacy policy, terms, and docs.
-for (const field of ["icon", "documentationUrl", "supportUrl", "termsOfServiceUrl"]) {
+// Keep only the directory icon and required privacy link in the Claude manifest.
+for (const field of ["documentationUrl", "supportUrl", "termsOfServiceUrl"]) {
   if (claudePlugin && field in claudePlugin) errors.push(`Claude plugin.json must not set ${field}; the directory warns on it`);
 }
-// The directory requires a privacy policy link, so this one listing field stays.
 if (!/^https:\/\//.test(claudePlugin?.privacyPolicyUrl ?? "")) errors.push("Claude plugin privacyPolicyUrl must be an https URL");
 if (claudePlugin?.privacyPolicyUrl !== codexPlugin?.interface?.privacyPolicyURL) {
   errors.push("Claude privacyPolicyUrl must match Codex interface.privacyPolicyURL");
@@ -249,9 +244,13 @@ if (claudePlugin?.privacyPolicyUrl !== codexPlugin?.interface?.privacyPolicyURL)
 for (const field of ["supportURL", "privacyPolicyURL", "termsOfServiceURL"]) {
   if (!/^https:\/\//.test(codexPlugin?.interface?.[field] ?? "")) errors.push(`Codex interface.${field} must be an https URL`);
 }
-for (const icon of [codexPlugin?.interface?.logo, codexPlugin?.interface?.composerIcon]) {
-  if (!icon) errors.push("Codex logo and composerIcon are required");
-  else await requireFile(`${paths.pluginDir}/${icon}`);
+// Keep a single shared icon for the Terminal49 directory submission.
+const iconPath = "assets/icon.png";
+await requireFile(`${paths.pluginDir}/${iconPath}`);
+if (cursorPlugin?.logo !== iconPath) errors.push(`Cursor logo must be ${iconPath}`);
+if (claudePlugin?.icon !== `./${iconPath}`) errors.push(`Claude icon must be ./${iconPath}`);
+for (const field of ["logo", "composerIcon"]) {
+  if (codexPlugin?.interface?.[field] !== `./${iconPath}`) errors.push(`Codex ${field} must be ./${iconPath}`);
 }
 
 // OpenAI directory limits: https://developers.openai.com/apps-sdk/deploy/submission
@@ -268,7 +267,8 @@ if (prompts.length > 3 || prompts.some((prompt) => prompt.length > 128)) {
 // Directory checks on the plugin folder: https://claude.com/docs/plugins/pre-submission-checklist
 // The directory accepts only these file types from organizations that are not Verified.
 const textExtensions = new Set([".md", ".txt", ".json", ".yaml", ".yml"]);
-const imageExtensions = new Set([".png", ".jpg", ".jpeg", ".gif", ".webp"]);
+const manifestPaths = new Set([paths.claudePlugin, paths.codexPlugin, paths.cursorPlugin]);
+const mediaReference = /\.(?:png|jpe?g|gif|webp|svg|ico|avif|bmp|tiff?|woff2?|ttf|otf|eot)\b/i;
 // The directory holds any mention of a credential or an environment variable for review,
 // even in prose, so the shipped folder must not name one.
 const credentialWords = /api[ _-]?keys?|tokens?\b|passwords?|secrets?\b|credentials?|environment variables?|\$\{?[A-Z][A-Z0-9_]{2,}|process\.env|os\.environ|getenv\(/i;
@@ -285,20 +285,21 @@ async function walk(directory) {
 const pluginFiles = await walk(resolve(root, paths.pluginDir));
 if (pluginFiles.length > 512) errors.push(`plugin folder has ${pluginFiles.length} files; the directory holds more than 512 for review`);
 for (const file of pluginFiles) {
-  const path = relative(root, file);
+  const path = relative(root, file).replaceAll("\\", "/");
   const extension = extname(file).toLowerCase();
   const stats = await lstat(file);
   if (stats.isSymbolicLink()) errors.push(`${path} is a symbolic link; commit a regular file`);
   if (stats.size > 256 * 1024) errors.push(`${path} is larger than 256 KiB`);
-  if (imageExtensions.has(extension)) continue;
+  if (path === `${paths.pluginDir}/${iconPath}`) continue;
   if (!textExtensions.has(extension)) {
-    errors.push(`${path} is not Markdown, text, JSON, YAML, or a PNG, JPEG, GIF, or WebP image; the directory refuses it`);
+    errors.push(`${path} must be Markdown, text, JSON, YAML, or the shared plugin icon`);
     continue;
   }
   const bytes = await readFile(file);
   const text = bytes.toString("utf8");
   if (bytes.includes(0) || Buffer.from(text, "utf8").compare(bytes) !== 0) errors.push(`${path} must be UTF-8 text with no NUL bytes`);
   if (text.startsWith("#!")) errors.push(`${path} starts with #!; the directory refuses it`);
+  if (!manifestPaths.has(path) && mediaReference.test(text)) errors.push(`${path} must not reference images or fonts`);
   const match = text.match(credentialWords);
   if (match) errors.push(`${path} mentions "${match[0]}"; the directory holds plugins that mention credentials`);
 }
