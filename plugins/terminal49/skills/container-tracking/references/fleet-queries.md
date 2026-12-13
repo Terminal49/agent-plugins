@@ -19,9 +19,9 @@ same filter, and report `meta.total` for that set before any narrowing:
 
 | User wording | `list_containers` filter |
 | --- | --- |
-| Ready for pickup, available | `current_status` `available` |
+| Ready for pickup, available | `current_status` `Available` |
 | Needs attention, at risk of demurrage, containers at risk | `requires_attention` `true`, sorted by `attention_priority` |
-| Discharged but not picked up | `current_status` `available,not_available,grounded,awaiting_inland_transfer` |
+| Discharged but not picked up | `current_status` `Available,Not available,At Terminal,Awaiting Inland Transfer` |
 
 - Add other conditions (an LFD window, fees, holds) only when the user asks for
   them, and present the result as a subset of the dashboard total.
@@ -32,11 +32,12 @@ same filter, and report `meta.total` for that set before any narrowing:
 ## Report totals honestly
 
 - A page holds at most 25 rows. `meta.total` is the size of the whole set.
-  Report it, and never present the number of rows on one page as the total.
+  If the total is missing or unreliable, say the full count is unknown.
+  Never present the number of rows on one page as the total.
 - If `links.next` exists, the results are partial. Fetch the next page with the
   same filters and sort, or say that the list shows only the first page.
-- When `summarize_containers` returns `truncated` `true`, say that more than 200
-  groups exist.
+- When `summarize_containers` returns `truncated` `true`, say that more groups
+  exist than it returned.
 - In `summarize_containers`, `hold_type` counts each hold, so a container with
   two holds counts twice. A null key means the container has no value.
 - State the filters and time window you used.
@@ -61,4 +62,4 @@ Never pass conversation text or a company name into an ID or filter field.
 
 For "what needs attention" requests, order the rows by LFD pressure first, then
 active holds, then dwell since discharge, then ETA changes. Fetch
-`get_container` with `pod_terminal` only for rows that need more detail.
+`get_container` only for rows that need more detail.

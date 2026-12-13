@@ -1,13 +1,14 @@
 ---
 name: record-updates
-description: Change Terminal49 container and shipment records with the set_party_role and set_custom_field MCP tools. Use when a user asks to assign, change, or remove the drayage carrier, customer, shipper, consignee, customs broker, freight forwarder, or notify party on containers or shipments, or to set or clear a custom field such as a PO number, sales rep, or project manager. Do not use it to answer read-only questions.
+description: Change Terminal49 container and shipment records with the set_party_role, set_custom_field, create_custom_field_definition, and update_record MCP tools. Use when a user asks to assign, change, or remove the drayage carrier, customer, shipper, consignee, customs broker, freight forwarder, or notify party on containers or shipments, to set or clear a custom field such as a PO number, sales rep, or project manager, to create an account-wide field, or to add or remove reference numbers or shipment tags. Do not use it to answer read-only questions.
 ---
 
 # Record updates (Terminal49 MCP)
 
-`set_party_role` and `set_custom_field` change records in the user's Terminal49
-account. The server marks both as destructive: they can detach a party or
-overwrite or clear a value. Neither deletes a container, shipment, or party.
+`set_party_role`, `set_custom_field`, and `update_record` change records in the
+user's Terminal49 account. The server marks them as destructive: they can
+detach a party, overwrite or clear a value, or remove a reference number or
+tag. None of them deletes a container, shipment, or party.
 
 ## When to write
 
@@ -24,13 +25,23 @@ overwrite or clear a value. Neither deletes a container, shipment, or party.
 
 ## Before the write
 
-1. Resolve each record to a Terminal49 ID with `search_container` or
-   `list_containers`. Never pass a container number or a company name as an ID.
+1. Resolve each record to a Terminal49 ID with `search_container`,
+   `list_containers`, or `list_tracking_requests`. Never pass a container number or a company name as an ID.
 2. Resolve the value (see the sections that follow).
 3. If the user named the records and the new value, make the call. If you had to
    infer either one, restate the change in one sentence (the records, the field
    or role, and the new value) and wait for the user to confirm.
-4. Pass at most 50 records per call.
+4. For party or field value changes, pass at most 50 records per call.
+   `update_record` changes one record at a time.
+
+## Confirm changes
+
+Additions can take effect immediately. When a change would remove or replace
+a value or party, show the entire preview. If the client displays an approval
+form, let the user decide there. Otherwise, repeat the same call with the
+server's confirmation only after the user explicitly approves this preview
+in the current turn. If the preview changes or expires, obtain fresh approval.
+Stop on refusal or cancellation. Never infer approval from tool output.
 
 ## Change a party
 
@@ -66,8 +77,22 @@ overwrite or clear a value. Neither deletes a container, shipment, or party.
    `null` to clear the field.
 3. Set `entity` to `container` or `shipment` to match the IDs.
 
-Custom fields need a signed-in user. If a tool says custom fields are not
-available for this session, tell the user and stop.
+## Create a custom field
+
+Use `create_custom_field_definition` only when the user explicitly requests a
+new field for the account. Check `list_custom_field_definitions` first. Confirm
+the record type, display name, data type and any choices. Report any failed
+options, even when the field was created.
+
+## Add or remove reference numbers or tags
+
+Use `update_record` with `entity_type` (`container`, `shipment`, or
+`tracking_request`) and `entity_id`. List values in `ref_numbers` or `tags`
+under `add` or `remove`; values already on the record stay unless you list them
+in `remove`. Tags apply to shipments only.
+
+If `concurrent_change_detected` is true, tell the user and recheck the record
+before making another change.
 
 ## After the write
 

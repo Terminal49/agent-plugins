@@ -9,12 +9,13 @@ tokens, or one-time codes in chat. If the tools stay unavailable, say the
 Terminal49 connection must be enabled and authenticated.
 
 - Resolve a container number, booking number, bill of lading, or reference with
-  `search_container`. Pass exactly one identifier, never a sentence.
+  `search_container`. Pass one identifier in `query` or up to 50 in `queries`.
 - Use `identify_tracking_number` to learn a number's type, likely carrier, and
   whether the account already tracks it. It creates nothing.
 - Detail tools need the UUID and result type from search. For a container
-  result, use `get_container` for status, holds, and last free day, and
-  `get_container_transport_events` for milestones and ETAs. For a shipment
+  result, use `get_container` for status, holds, last free day, and the full
+  `events.timeline`. Exclude withdrawn estimates with `invalidated_at` and use
+  the latest `reported_at` for the same arrival milestone. For a shipment
   result, use `get_shipment_details` with the shipment UUID for its status and
   booked route; never pass a shipment UUID to a container-detail tool.
 - If search returns no match, do not create a tracking request. Say the

@@ -1,7 +1,7 @@
 {
   "name": "terminal49",
-  "version": "0.3.5",
-  "description": "Look up and investigate container shipments, start tracking, and research US ocean import markets with the Terminal49 MCP server.",
+  "version": "0.4.0",
+  "description": "Track ocean shipments, investigate delays, update shipment records on request, and research US ocean imports with Terminal49.",
   "author": {
     "name": "Terminal49",
     "email": "support@terminal49.com",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Terminal49",
     "shortDescription": "Track containers and shipments",
-    "longDescription": "Connect your Terminal49 account to look up container and shipment questions in plain language: status, pickup readiness, holds, last free day, ETAs, routes, rail moves, delays, and demurrage risk. Count and list containers with the same definitions as the Terminal49 dashboard, find shipping documents, and start tracking a container, booking, or bill of lading when you ask. Accounts with trade intelligence can also research US ocean imports: what a company imports, who imports a product, and how volumes by port, carrier, and origin are changing. The plugin reads the shipments and documents your Terminal49 account can see, and starts a tracking request only when you ask.",
+    "longDescription": "Connect your Terminal49 account to look up container and shipment questions in plain language: status, pickup readiness, holds, last free day, ETAs, routes, rail moves, delays, and demurrage risk. Count and list containers with the same definitions as the Terminal49 dashboard, find shipping documents, and start tracking a container, booking, or bill of lading when you ask. Accounts with trade intelligence can also research US ocean imports: what a company imports, who imports a product, and how volumes by port, carrier, and origin are changing. On request, update parties, custom fields, references, and shipment tags. Changes that remove or replace values require approval of a preview.",
     "developerName": "Terminal49",
     "category": "Productivity",
     "capabilities": [
