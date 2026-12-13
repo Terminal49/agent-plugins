@@ -27,10 +27,11 @@ async function writeStaged(path, contents) {
   await writeFile(join(stage, path), contents);
 }
 
-const icons = new Set([manifest.interface.logo, manifest.interface.composerIcon]);
+// The shared icon lives in the directory Claude checks. Keep the OpenAI ZIP layout stable.
+const icon = "./assets/icon.png";
 await writeStaged(
   ".codex-plugin/plugin.json",
-  `${JSON.stringify({ ...manifest, name: listing.name, version: listing.version, interface: { ...manifest.interface, category: listing.category }, extensions: { "com.openai": { review, publication } } }, null, 2)}\n`,
+  `${JSON.stringify({ ...manifest, name: listing.name, version: listing.version, interface: { ...manifest.interface, category: listing.category, logo: icon, composerIcon: icon }, extensions: { "com.openai": { review, publication } } }, null, 2)}\n`,
 );
 // The Codex-format .mcp.json in the submission guide names only the url.
 // OpenAI requires the ZIP's MCP URL to match the existing app's URL exactly.
@@ -39,7 +40,7 @@ const servers = Object.fromEntries(
 );
 await writeStaged(".mcp.json", `${JSON.stringify({ mcpServers: servers }, null, 2)}\n`);
 await cp(join(pluginDir, "skills"), join(stage, "skills"), { recursive: true });
-for (const icon of icons) await cp(join(pluginDir, icon), join(stage, icon));
+await cp(join(pluginDir, manifest.interface.logo), join(stage, icon));
 await cp(join(pluginDir, "README.md"), join(stage, "README.md"));
 
 async function list(directory) {

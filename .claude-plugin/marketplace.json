@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Terminal49 MCP server and skills for shipment tracking, record updates, and trade intelligence",
-    "version": "0.4.0"
+    "version": "0.4.1"
   },
   "plugins": [
     {
       "name": "terminal49",
       "source": "./plugins/terminal49",
       "description": "Ocean shipment tracking, record updates, and US import research with the Terminal49 MCP server and agent skills",
-      "version": "0.4.0"
+      "version": "0.4.1"
     }
   ]
 }

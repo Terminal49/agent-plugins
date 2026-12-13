@@ -245,7 +245,7 @@ for (const field of ["supportURL", "privacyPolicyURL", "termsOfServiceURL"]) {
   if (!/^https:\/\//.test(codexPlugin?.interface?.[field] ?? "")) errors.push(`Codex interface.${field} must be an https URL`);
 }
 // Keep a single shared icon for the Terminal49 directory submission.
-const iconPath = "assets/icon.png";
+const iconPath = ".claude-plugin/icon.png";
 await requireFile(`${paths.pluginDir}/${iconPath}`);
 if (cursorPlugin?.logo !== iconPath) errors.push(`Cursor logo must be ${iconPath}`);
 if (claudePlugin?.icon !== `./${iconPath}`) errors.push(`Claude icon must be ./${iconPath}`);

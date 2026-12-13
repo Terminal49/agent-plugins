@@ -1,6 +1,6 @@
 {
   "name": "terminal49",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Track ocean shipments, investigate delays, update shipment records on request, and research US ocean imports with Terminal49.",
   "author": {
     "name": "Terminal49",
@@ -39,7 +39,7 @@
       "Which of my containers need attention today?",
       "Who are the largest US importers of office chairs?"
     ],
-    "composerIcon": "./assets/icon.png",
-    "logo": "./assets/icon.png"
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
   }
 }

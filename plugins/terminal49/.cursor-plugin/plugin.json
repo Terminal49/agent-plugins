@@ -1,7 +1,7 @@
 {
   "name": "terminal49",
   "displayName": "Terminal49",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Track ocean shipments, investigate delays, update shipment records on request, and research US ocean imports with Terminal49.",
   "author": {
     "name": "Terminal49",
@@ -11,7 +11,7 @@
   "homepage": "https://terminal49.com",
   "repository": "https://github.com/Terminal49/agent-plugins",
   "license": "Apache-2.0",
-  "logo": "assets/icon.png",
+  "logo": ".claude-plugin/icon.png",
   "keywords": [
     "container-tracking",
     "logistics",
